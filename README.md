@@ -1,0 +1,5 @@
+--install XAMPP server
+--create a db by going in mydamin of mysql in xampp
+--now create a new database named attendancemanagement 
+--type localhost/filename in browser
+--enjoy!
