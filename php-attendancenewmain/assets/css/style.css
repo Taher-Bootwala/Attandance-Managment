@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Emblema+One&family=Imperial+Script&family=Rye&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Emblema+One&family=Imperial+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Emblema+One&family=Imperial+Script&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rye&display=swap');
+
+/* Root Variables */
+:root {
+    --primary-color: #127ae1;
+    --secondary-color: #6c757d;
+    --background-light: #e0f2ff;
+    --background-gradient: linear-gradient(to top, #b3d9ff 0%, var(--background-light) 100%);
+    --text-color: #444;
+    --card-bg: #fff;
+    --page-title-color: #127ae1;
+    --font-body: "Poppins", sans-serif;     
+    --font-heading: "Emblema One", system-ui;   /* Headings / fancy titles */
+    --bs-success: #13da41;
+    --bs-danger: #dc3545;
+    --cell-width: 37px;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    letter-spacing: 1px;
+    color: var(--text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+body:not(.printable-receipt) {
+    background: var(--background-gradient);
+}
+
+.wrapper {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100vw;
+    text-align: center;
+}
+
+.line {
+    position: absolute;
+  width: 0;
+  height: 3px;
+  background-color: var(--primary-color);
+  background-color: var(--primary-color);
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  animation: moveLine 4s ease-in-out forwards;
+}
+
+
+/* Show page title only after line animation */
+.page-titlemain {
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: var(--page-title-color);
+        font-family: var(--font-heading);
+        font-size: 100px;  
+        opacity: 0;
+        animation: textFade 8s ease-in-out forwards;
+        animation-delay: 2s;
+}
+.page-title {
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: var(--page-title-color);
+        font-family: var(--font-heading);
+        font-size: 50px; 
+        opacity: 0;
+        animation: textFade 2s ease-in-out forwards;
+        /* animation-delay: 2s; */
+}
+
+@keyframes moveLine {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  50% {
+    width: 100vw;
+    left: 0;
+  }
+  75% {
+    width: 0;
+    left: 100%;
+  }
+  100% {
+    width: 0;
+    left: 100%;
+  }
+}
+
+@keyframes textFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+
+a{
+    margin: 5px; 
+    padding: 8px 12px; 
+    transition: all 0.3s; 
+    cursor: pointer; 
+    border-radius: 5px; 
+}
+a:hover{
+    background-color: rgba(17, 227, 255, 0.4);
+    text-decoration: none;
+    transform: translateY(-2px);     
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding-left: 14px;
+
+}
+
+.navbar{
+    border-radius: 10px;
+    margin: 10px;
+    display: block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Flash Messages */
+.flashdata {
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 15px auto;
+    width: fit-content;
+    font-weight: 500;
+    animation: fadeIn 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+.flashdata:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+.flashdata-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+}
+.flashdata-danger {
+    background: linear-gradient(135deg, #f43f5e, #dc2626);
+    color: #fff;
+}
+.modal-backdrop {
+    background: rgba(0,0,0,0.35); /* Slightly dark background */
+    z-index: 1040;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.5s ease;
+}
+.modal-header, .modal-footer {
+    border: none;
+    padding: 15px;
+}
+.modal-header {
+    background: rgb(19, 122, 225);
+    color: #fff;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+.modal-footer {
+    background: #f9fafb;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+.modal-footer button[type="submit"] {
+    background: var(--bs-success);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+.modal-footer button[type="submit"]:hover {
+    background: #15803d;
+}
+
+/* Loader */
+.spinner-border {
+    color: var(--primary-color);
+}
+#pre-loader {
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Attendance Report Slide-in */
+.attendance-report {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: -100%;
+    width: 100%;
+    background: #fff;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    animation: slideIn 0.6s forwards;
+    overflow-y: auto;
+    margin-bottom: 1000px;
+}
+.attendance-report.closed {
+    animation: slideOut 0.6s forwards;
+}
+.attendance-report-content {
+    padding: 30px;
+}
+.attendance-report-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    font-family: var(--font-heading);
+}
+
+/* Table Styling */
+.attendance-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 1000px;
+}
+.attendance-report-table th {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.attendance-report-table td {
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+.attendance-report-table tr:nth-child(even) td {
+    background: #f9fafb;
+}
+.attendance-report-table tr:hover td {
+    background: #eef2ff;
+    transition: background var(--transition);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95);}
+    to { opacity: 1; transform: scale(1);}
+}
+@keyframes slideIn {
+    from { left: -100%; }
+    to { left: 0; }
+}
+@keyframes slideOut {
+    from { left: 0; }
+    to { left: -100%; }
+}
